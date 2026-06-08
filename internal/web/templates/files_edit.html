@@ -1,0 +1,16 @@
+{{define "content"}}
+<div class="page-head">
+  <div><h1>Edit file</h1><div class="page-sub">{{.Data.Site}} &nbsp;·&nbsp; /{{.Data.Path}}</div></div>
+  <a class="btn" href="/files/browse?site={{.Data.Site}}&path={{.Data.Parent}}">← Back</a>
+</div>
+<div class="card">
+  <form method="post" action="/files/save">
+    <input type="hidden" name="site" value="{{.Data.Site}}"><input type="hidden" name="path" value="{{.Data.Path}}">
+    <textarea name="content" class="code" spellcheck="false">{{.Data.Content}}</textarea>
+    <div class="actions" style="margin-top:12px">
+      <a class="btn" href="/files/browse?site={{.Data.Site}}&path={{.Data.Parent}}">Cancel</a>
+      <button class="btn primary" type="submit">Save changes</button>
+    </div>
+  </form>
+</div>
+{{end}}

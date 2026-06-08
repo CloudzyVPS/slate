@@ -1,0 +1,35 @@
+{{define "content"}}
+<h1>Dashboard</h1>
+<div class="grid">
+  <div class="card stat">
+    <div class="stat-num">{{len .Data.Sites}}</div>
+    <div class="stat-label">Sites</div>
+  </div>
+  <div class="card stat">
+    <div class="stat-num">{{if .Data.AgentOK}}<span class="ok">●</span> up{{else}}<span class="bad">●</span> down{{end}}</div>
+    <div class="stat-label">Agent</div>
+  </div>
+  <div class="card stat">
+    <div class="stat-num">{{if .Data.Dev}}dev{{else}}prod{{end}}</div>
+    <div class="stat-label">Mode</div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-head">
+    <h2>Your sites</h2>
+    <a class="btn primary" href="/sites/new">+ New site</a>
+  </div>
+  {{if .Data.Sites}}
+  <table class="table">
+    <thead><tr><th>Domain</th><th>PHP</th><th>Status</th></tr></thead>
+    <tbody>
+    {{range .Data.Sites}}
+      <tr><td><strong>{{.Domain}}</strong></td><td>{{.PHPVersion}}</td><td><span class="badge {{.Status}}">{{.Status}}</span></td></tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="muted">No sites yet. <a href="/sites/new">Create your first site →</a></p>
+  {{end}}
+</div>
+{{end}}

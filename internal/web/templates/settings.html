@@ -1,0 +1,24 @@
+{{define "content"}}
+<div class="page-head">
+  <div><h1>Settings</h1><div class="page-sub">Account &amp; server</div></div>
+</div>
+<div class="card form">
+  <h2>Change password</h2>
+  <form method="post" action="/settings/password" style="margin-top:14px">
+    <label>Current password<input type="password" name="current" required></label>
+    <label>New password <span class="muted">(min 8 characters)</span><input type="password" name="new" minlength="8" required></label>
+    <div class="actions"><button class="btn primary" type="submit">Update password</button></div>
+  </form>
+</div>
+<div class="card">
+  <h2>Server</h2>
+  <table class="table" style="margin-top:8px">
+    <tbody>
+      <tr><td class="muted">Signed in as</td><td><strong>{{.User.Email}}</strong></td></tr>
+      <tr><td class="muted">Panel version</td><td>{{.Data.Version}}</td></tr>
+      <tr><td class="muted">Hostname</td><td class="mono">{{.Data.Hostname}}</td></tr>
+      <tr><td class="muted">Sites</td><td>{{.Data.Sites}}</td></tr>
+    </tbody>
+  </table>
+</div>
+{{end}}

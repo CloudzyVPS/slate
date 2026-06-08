@@ -1,0 +1,22 @@
+# build artifacts (root-anchored so cmd/slate/ source is NOT ignored)
+/bin/
+/slate
+/slate-linux-amd64
+
+# local runtime data
+/data/
+/data-demo/
+*.db
+*.db-wal
+*.db-shm
+
+# logs & scratch
+*.log
+cj.txt
+
+# editor / tooling config
+/.claude/
+
+# secrets / server access (NEVER commit)
+/deploy/vps.txt
+/deploy/*.secret

@@ -1,0 +1,15 @@
+{{define "content"}}
+<div class="card auth">
+  <h1>Welcome to Slate</h1>
+  <p class="muted">Create the first admin account to get started.</p>
+  <form method="post" action="/setup">
+    <label>Email
+      <input type="email" name="email" autocomplete="username" required autofocus>
+    </label>
+    <label>Password <span class="muted">(min 8 characters)</span>
+      <input type="password" name="password" autocomplete="new-password" minlength="8" required>
+    </label>
+    <button type="submit" class="btn primary">Create admin &amp; continue</button>
+  </form>
+</div>
+{{end}}

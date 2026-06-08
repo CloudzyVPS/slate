@@ -1,0 +1,18 @@
+{{define "content"}}
+<div class="page-head">
+  <div><h1>Files</h1><div class="page-sub">Browse a site's document root</div></div>
+</div>
+{{if .Data}}
+<div class="card nopad"><table class="table">
+  <thead><tr><th>Site</th><th>Document root</th><th></th></tr></thead>
+  <tbody>
+  {{range .Data}}
+    <tr><td><strong>{{.Domain}}</strong></td><td class="muted mono">{{.DocRoot}}</td>
+    <td style="text-align:right"><a class="btn sm" href="/files/browse?site={{.Domain}}">Open</a></td></tr>
+  {{end}}
+  </tbody>
+</table></div>
+{{else}}
+<div class="card empty">{{template "icon-folder"}}<p>No sites yet — create a site first, then browse its files here.</p></div>
+{{end}}
+{{end}}

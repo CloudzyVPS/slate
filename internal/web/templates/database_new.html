@@ -1,0 +1,18 @@
+{{define "content"}}
+<div class="page-head"><div><h1>New database</h1><div class="page-sub">MySQL / MariaDB</div></div></div>
+<div class="card form">
+  <form method="post" action="/databases">
+    <label>Database name
+      <input type="text" name="name" placeholder="myapp" pattern="[A-Za-z0-9_]{1,32}" required autofocus>
+    </label>
+    <label>Username <span class="muted">(defaults to the database name)</span>
+      <input type="text" name="username" placeholder="myapp" pattern="[A-Za-z0-9_]{1,32}">
+    </label>
+    <p class="muted small">A strong password is generated automatically and shown once after creation.</p>
+    <div class="actions">
+      <a class="btn" href="/databases">Cancel</a>
+      <button class="btn primary" type="submit">Create database</button>
+    </div>
+  </form>
+</div>
+{{end}}

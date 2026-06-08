@@ -1,0 +1,38 @@
+{{define "content"}}
+<div class="page-head">
+  <div><h1>Sites</h1><div class="page-sub">Websites hosted on this server</div></div>
+  <a class="btn primary" href="/sites/new">{{template "icon-plus"}} New site</a>
+</div>
+{{if .Data.Sites}}
+<div class="card nopad"><table class="table">
+  <thead><tr><th>Domain</th><th>Document root</th><th>PHP</th><th>SSL</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {{$versions := .Data.PHPVersions}}
+  {{range .Data.Sites}}
+    <tr>
+      <td><strong>{{.Domain}}</strong></td>
+      <td class="muted mono">{{.DocRoot}}</td>
+      <td>
+        <form method="post" action="/sites/php" class="inline-form">
+          <input type="hidden" name="domain" value="{{.Domain}}">
+          {{$cur := .PHPVersion}}
+          <select name="php_version" class="mini" onchange="this.form.submit()">
+            {{range $v := $versions}}<option value="{{$v}}"{{if eq $v $cur}} selected{{end}}>PHP {{$v}}</option>{{end}}
+          </select>
+        </form>
+      </td>
+      <td>{{if .SSL}}<span class="badge on">on</span>{{else}}
+        <form method="post" action="/sites/ssl" class="inline-form" onsubmit="return confirm('Issue a Let\'s Encrypt certificate for {{.Domain}}? The domain must already point to this server.')">
+          <input type="hidden" name="domain" value="{{.Domain}}">
+          <button class="btn sm" type="submit">Enable</button>
+        </form>{{end}}</td>
+      <td><span class="badge {{.Status}}">{{.Status}}</span></td>
+      <td style="text-align:right"><a class="btn sm" href="http://{{.Domain}}" target="_blank" rel="noopener">Visit</a></td>
+    </tr>
+  {{end}}
+  </tbody>
+</table></div>
+{{else}}
+<div class="card empty">{{template "icon-globe"}}<p>No sites yet. Create your first one.</p></div>
+{{end}}
+{{end}}

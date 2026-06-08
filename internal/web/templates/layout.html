@@ -1,0 +1,43 @@
+{{define "layout"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} · Slate</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{{if .User}}
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">◧</span> Slate</div>
+    <nav class="side-nav">
+      <a href="/"          class="nav-item {{if eq .Active "dashboard"}}active{{end}}">{{template "icon-grid"}}<span>Dashboard</span></a>
+      <a href="/sites"     class="nav-item {{if eq .Active "sites"}}active{{end}}">{{template "icon-globe"}}<span>Sites</span></a>
+      <a href="/databases" class="nav-item {{if eq .Active "databases"}}active{{end}}">{{template "icon-database"}}<span>Databases</span></a>
+      <a href="/files"     class="nav-item {{if eq .Active "files"}}active{{end}}">{{template "icon-folder"}}<span>Files</span></a>
+      <a href="/dns"       class="nav-item {{if eq .Active "dns"}}active{{end}}">{{template "icon-dns"}}<span>DNS</span></a>
+      <a href="/email"     class="nav-item {{if eq .Active "email"}}active{{end}}">{{template "icon-mail"}}<span>Email</span></a>
+    </nav>
+    <div class="side-foot">
+      <a href="/settings" class="nav-item {{if eq .Active "settings"}}active{{end}}">{{template "icon-gear"}}<span>Settings</span></a>
+      <div class="side-user">
+        <div class="side-user-email">{{.User.Email}}</div>
+        <form method="post" action="/logout"><button type="submit" class="side-logout" title="Log out">{{template "icon-logout"}}</button></form>
+      </div>
+    </div>
+  </aside>
+  <main class="content">
+    {{if .Error}}<div class="alert alert-error">{{.Error}}</div>{{end}}
+    {{if .Flash}}<div class="alert alert-ok">{{.Flash}}</div>{{end}}
+    {{template "content" .}}
+  </main>
+</div>
+{{else}}
+<main class="auth-wrap">
+  {{if .Error}}<div class="alert alert-error auth-alert">{{.Error}}</div>{{end}}
+  {{template "content" .}}
+</main>
+{{end}}
+</body>
+</html>{{end}}

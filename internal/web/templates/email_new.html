@@ -1,0 +1,11 @@
+{{define "content"}}
+<div class="page-head"><div><h1>New mailbox</h1><div class="page-sub">Virtual email account</div></div></div>
+<div class="card form">
+  <form method="post" action="/email">
+    <label>Email address<input type="email" name="address" placeholder="you@example.com" required autofocus></label>
+    <label>Password <span class="muted">(min 8 characters)</span><input type="password" name="password" minlength="8" required></label>
+    <p class="muted small">Creates an IMAP/SMTP mailbox on this server. To receive external mail, the domain needs an MX record pointing here (add one under DNS).</p>
+    <div class="actions"><a class="btn" href="/email">Cancel</a><button class="btn primary" type="submit">Create mailbox</button></div>
+  </form>
+</div>
+{{end}}

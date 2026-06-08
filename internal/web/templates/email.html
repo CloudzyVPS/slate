@@ -1,0 +1,27 @@
+{{define "content"}}
+<div class="page-head">
+  <div><h1>Email</h1><div class="page-sub">Virtual mailboxes (IMAP / SMTP)</div></div>
+  <a class="btn primary" href="/email/new">{{template "icon-plus"}} New mailbox</a>
+</div>
+{{if .Data}}
+<div class="card nopad"><table class="table">
+  <thead><tr><th>Mailbox</th><th>Access</th><th></th></tr></thead>
+  <tbody>
+  {{range .Data}}
+    <tr>
+      <td><strong>{{.Address}}</strong></td>
+      <td class="muted small">IMAP &amp; SMTP on this server</td>
+      <td style="text-align:right">
+        <form method="post" action="/email/delete" class="inline-form" onsubmit="return confirm('Delete mailbox {{.Address}} and all its mail?')">
+          <input type="hidden" name="address" value="{{.Address}}">
+          <button class="btn danger sm" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {{end}}
+  </tbody>
+</table></div>
+{{else}}
+<div class="card empty">{{template "icon-mail"}}<p>No mailboxes yet. Create one to get started.</p></div>
+{{end}}
+{{end}}

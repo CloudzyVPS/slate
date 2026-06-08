@@ -1,0 +1,15 @@
+{{define "content"}}
+<div class="card auth">
+  <h1>Sign in</h1>
+  <p class="muted">Slate control panel</p>
+  <form method="post" action="/login">
+    <label>Email
+      <input type="email" name="email" autocomplete="username" required autofocus>
+    </label>
+    <label>Password
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <button type="submit" class="btn primary">Sign in</button>
+  </form>
+</div>
+{{end}}

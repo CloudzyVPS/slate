@@ -1,0 +1,19 @@
+{{define "content"}}
+<div class="page-head">
+  <div><h1>DNS</h1><div class="page-sub">Authoritative DNS zones &amp; records</div></div>
+  <a class="btn primary" href="/dns/new">{{template "icon-plus"}} New zone</a>
+</div>
+{{if .Data}}
+<div class="card nopad"><table class="table">
+  <thead><tr><th>Zone</th><th>Records</th><th></th></tr></thead>
+  <tbody>
+  {{range .Data}}
+    <tr><td><strong>{{.Name}}</strong></td><td class="muted">{{.Records}} records</td>
+    <td style="text-align:right"><a class="btn sm" href="/dns/zone?name={{.Name}}">Manage</a></td></tr>
+  {{end}}
+  </tbody>
+</table></div>
+{{else}}
+<div class="card empty">{{template "icon-dns"}}<p>No DNS zones yet.</p></div>
+{{end}}
+{{end}}

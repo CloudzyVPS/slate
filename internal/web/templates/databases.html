@@ -1,0 +1,28 @@
+{{define "content"}}
+<div class="page-head">
+  <div><h1>Databases</h1><div class="page-sub">MySQL / MariaDB databases &amp; users</div></div>
+  <a class="btn primary" href="/databases/new">{{template "icon-plus"}} New database</a>
+</div>
+{{if .Data}}
+<div class="card nopad"><table class="table">
+  <thead><tr><th>Database</th><th>User</th><th>Host</th><th></th></tr></thead>
+  <tbody>
+  {{range .Data}}
+    <tr>
+      <td><strong>{{.Name}}</strong></td>
+      <td class="mono">{{.Username}}</td>
+      <td class="muted mono">localhost</td>
+      <td style="text-align:right">
+        <form method="post" action="/databases/delete" class="inline-form" onsubmit="return confirm('Delete database {{.Name}} and its user? This is permanent.')">
+          <input type="hidden" name="name" value="{{.Name}}">
+          <button class="btn danger sm" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {{end}}
+  </tbody>
+</table></div>
+{{else}}
+<div class="card empty">{{template "icon-database"}}<p>No databases yet. Create one to get started.</p></div>
+{{end}}
+{{end}}

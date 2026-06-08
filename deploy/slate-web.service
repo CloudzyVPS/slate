@@ -1,0 +1,31 @@
+[Unit]
+Description=Slate control panel — web UI
+Documentation=https://github.com/cloudzy/slate
+After=network.target slate-agent.service
+Wants=slate-agent.service
+
+[Service]
+Type=simple
+# Unprivileged. Bound to localhost; put a reverse proxy / SSH tunnel in front.
+User=slate
+Group=slate
+Environment=SLATE_DATA_DIR=/var/lib/slate
+Environment=SLATE_AGENT_SOCKET=/run/slate/agent.sock
+Environment=SLATE_HTTP_ADDR=127.0.0.1:8123
+ExecStart=/opt/slate/bin/slate serve
+Restart=on-failure
+RestartSec=2
+
+# Hardening — this is the internet-adjacent surface, so lock it down.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/var/lib/slate
+
+[Install]
+WantedBy=multi-user.target

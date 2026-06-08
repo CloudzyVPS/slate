@@ -1,0 +1,42 @@
+{{define "content"}}
+<div class="page-head">
+  <div><h1>Files</h1><div class="page-sub">{{.Data.Site}} &nbsp;·&nbsp; /{{.Data.Path}}</div></div>
+  <a class="btn" href="/files">← All sites</a>
+</div>
+<div class="card">
+  <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+    <form method="post" action="/files/mkdir" style="display:flex;gap:8px;margin:0">
+      <input type="hidden" name="site" value="{{.Data.Site}}"><input type="hidden" name="path" value="{{.Data.Path}}">
+      <input type="text" name="name" placeholder="new-folder" class="mini" style="width:150px">
+      <button class="btn sm" type="submit">{{template "icon-plus"}} Folder</button>
+    </form>
+    <form method="post" action="/files/upload" enctype="multipart/form-data" style="display:flex;gap:8px;margin:0;align-items:center">
+      <input type="hidden" name="site" value="{{.Data.Site}}"><input type="hidden" name="path" value="{{.Data.Path}}">
+      <input type="file" name="file" required style="font-size:13px">
+      <button class="btn sm" type="submit">Upload</button>
+    </form>
+  </div>
+</div>
+<div class="card nopad"><table class="table">
+  <thead><tr><th>Name</th><th>Size</th><th></th></tr></thead>
+  <tbody>
+  {{$site := .Data.Site}}
+  {{if not .Data.AtRoot}}
+    <tr><td colspan="3"><a href="/files/browse?site={{$site}}&path={{.Data.Parent}}">⬑ &nbsp;..</a></td></tr>
+  {{end}}
+  {{range .Data.Entries}}
+    <tr>
+      <td>{{if .IsDir}}📁 <a href="/files/browse?site={{$site}}&path={{.Rel}}"><strong>{{.Name}}</strong></a>
+        {{else}}📄 <a href="/files/edit?site={{$site}}&path={{.Rel}}">{{.Name}}</a>{{end}}</td>
+      <td class="muted">{{if not .IsDir}}{{.Size}} B{{end}}</td>
+      <td style="text-align:right">
+        <form method="post" action="/files/delete" class="inline-form" onsubmit="return confirm('Delete {{.Name}}?')">
+          <input type="hidden" name="site" value="{{$site}}"><input type="hidden" name="path" value="{{.Rel}}">
+          <button class="btn danger sm" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {{end}}
+  </tbody>
+</table></div>
+{{end}}

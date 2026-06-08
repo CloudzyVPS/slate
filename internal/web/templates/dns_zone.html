@@ -1,0 +1,44 @@
+{{define "content"}}
+<div class="page-head">
+  <div><h1>{{.Data.Zone}}</h1><div class="page-sub">DNS records</div></div>
+  <a class="btn" href="/dns">← Zones</a>
+</div>
+<div class="card">
+  <h2>Add record</h2>
+  <form method="post" action="/dns/record" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:12px">
+    <input type="hidden" name="zone" value="{{.Data.Zone}}">
+    <label style="margin:0">Name<input type="text" name="name" placeholder="@ or www" class="mini" style="width:110px"></label>
+    <label style="margin:0">Type<select name="type" class="mini">
+      <option>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>TXT</option></select></label>
+    <label style="margin:0;flex:1;min-width:180px">Content<input type="text" name="content" placeholder="1.2.3.4" required></label>
+    <label style="margin:0">TTL<input type="number" name="ttl" value="3600" class="mini" style="width:90px"></label>
+    <label style="margin:0">Prio<input type="number" name="prio" value="0" class="mini" style="width:70px"></label>
+    <button class="btn primary" type="submit">Add</button>
+  </form>
+</div>
+<div class="card nopad"><table class="table">
+  <thead><tr><th>Name</th><th>Type</th><th>Content</th><th>TTL</th><th></th></tr></thead>
+  <tbody>
+  {{$zone := .Data.Zone}}
+  {{range .Data.Records}}
+    <tr>
+      <td><strong>{{.Name}}</strong></td><td>{{.Type}}</td>
+      <td class="mono">{{if eq .Type "MX"}}{{.Prio}} {{end}}{{.Content}}</td>
+      <td class="muted">{{.TTL}}</td>
+      <td style="text-align:right">
+        <form method="post" action="/dns/record/delete" class="inline-form">
+          <input type="hidden" name="zone" value="{{$zone}}"><input type="hidden" name="id" value="{{.ID}}">
+          <button class="btn danger sm" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {{else}}
+    <tr><td colspan="5" class="muted" style="padding:20px">No records yet — add one above.</td></tr>
+  {{end}}
+  </tbody>
+</table></div>
+<form method="post" action="/dns/delete" onsubmit="return confirm('Delete the entire {{.Data.Zone}} zone?')" style="margin-top:6px">
+  <input type="hidden" name="name" value="{{.Data.Zone}}">
+  <button class="btn danger sm" type="submit">Delete zone</button>
+</form>
+{{end}}

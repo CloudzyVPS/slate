@@ -1,0 +1,22 @@
+[Unit]
+Description=Slate control panel — privileged agent
+Documentation=https://github.com/cloudzy/slate
+After=network.target
+
+[Service]
+Type=simple
+# Runs as root because it must create users, write nginx configs, issue certs,
+# and reload services. Group=slate so the socket it creates is reachable by the
+# unprivileged web process (and ONLY by it).
+User=root
+Group=slate
+RuntimeDirectory=slate
+RuntimeDirectoryMode=0750
+Environment=SLATE_DATA_DIR=/var/lib/slate
+Environment=SLATE_AGENT_SOCKET=/run/slate/agent.sock
+ExecStart=/opt/slate/bin/slate agent
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

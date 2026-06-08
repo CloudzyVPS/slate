@@ -1,0 +1,10 @@
+{{define "content"}}
+<div class="page-head"><div><h1>New DNS zone</h1><div class="page-sub">Authoritative zone (BIND)</div></div></div>
+<div class="card form">
+  <form method="post" action="/dns">
+    <label>Domain<input type="text" name="domain" placeholder="example.com" required autofocus></label>
+    <p class="muted small">Creates the zone with SOA + NS records. Add A / AAAA / CNAME / MX / TXT records next.</p>
+    <div class="actions"><a class="btn" href="/dns">Cancel</a><button class="btn primary" type="submit">Create zone</button></div>
+  </form>
+</div>
+{{end}}
